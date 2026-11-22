@@ -10,6 +10,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixcord.url = "github:kaylorben/nixcord";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     stylix.url = "github:danth/stylix";
@@ -90,6 +95,8 @@
           specialArgs = { inherit inputs outputs; };
           modules = [
             ./nixos/lothlorien/configuration.nix
+            ./nixos/lothlorien/disko.nix
+            inputs.disko.nixosModules.disko
             stylix.nixosModules.stylix
             nixos-hardware.nixosModules.lenovo-thinkpad-x1-6th-gen
           ];
