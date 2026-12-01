@@ -5,6 +5,9 @@
   ...
 }:
 
+let
+  sd_port = "/sys/bus/usb/devices/2-0:1.0/usb2-port3/disable";
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -40,10 +43,13 @@
       "seal"
       "nofail"
       "x-systemd.automount"
+      "x-systemd.automount"
+      "x-systemd.idle-timeout=60"
+      "noauto"
     ];
   };
 
-  musnix.enable = true;
+  # musnix.enable = true;
 
   networking.hostName = "lothlorien"; # Define your hostname.
 
@@ -96,6 +102,8 @@
     enableOnBoot = false;
   };
 
+  powerManagement.enable = true;
+  powerManagement.powertop.enable = true;
   services.tlp.enable = true;
   # services.avahi = {
   #   enable = true;
@@ -367,6 +375,14 @@
       wineWow64Packages.stable
       yabridge
       yabridgectl
+      (pkgs.writeShellScriptBin "sd-on" ''
+        echo 0 | sudo tee ${sd_port} >/dev/null
+        echo "SD reader enabled."
+      '')
+      (pkgs.writeShellScriptBin "sd-off" ''
+        echo 1 | sudo tee ${sd_port} >/dev/null
+        echo "SD reader disabled."
+      '')
     ]
     ++ (with pkgs.gst_all_1; [
       gst-libav
@@ -385,10 +401,25 @@
   networking.interfaces.tailscale0.useDHCP = false;
   networking.firewall.checkReversePath = "loose";
 
+  systemd.services.disable-sd-reader = {
+    description = "Disable internal SD card reader USB port (slow resume)";
+    wantedBy = [ "multi-user.target" ];
+    unitConfig.ConditionPathExists = sd_port;
+    serviceConfig.Type = "oneshot";
+    script = "echo 1 > ${sd_port}";
+  };
+
+  powerManagement.powerDownCommands = ''
+    [ -e ${sd_port} ] && echo 1 > ${sd_port} || true
+  '';
+
   systemd.services.tailscaled.serviceConfig.Environment = [
     "TS_DEBUG_FIREWALL_MODE=nftables"
   ];
 
+  systemd.sleep.settings.Sleep = {
+    HibernateDelaySec = "1h";
+  };
   systemd.services.kbd-grab = {
     description = "Disable internal laptop keyboard";
     wantedBy = [ ];
