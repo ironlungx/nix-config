@@ -25,8 +25,8 @@ in
     # browser = "firefox";
     browser = "helium";
     wallpaper = pkgs.fetchurl {
-      url = "https://raw.githubusercontent.com/ironlungx/wallpapers/refs/heads/main/in%20rainbows_themed_catppuccin-frappe.jpg";
-      sha256 = "0hkrb2973ms6qy099i5d8kb9fbxqpl5vh1clf2735jwjzmlvn6sf";
+      url = "https://raw.githubusercontent.com/ironlungx/wallpapers/refs/heads/main/a-cell-tower.png";
+      sha256 = "0xa4avmrml8w6cpl91db1a2hyj8d4h5670dkkjy4pywzqgfil5hy";
 
     };
 
