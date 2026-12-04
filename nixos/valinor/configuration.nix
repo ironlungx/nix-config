@@ -1,10 +1,14 @@
 {
   config,
   pkgs,
+  inputs,
   ...
 }:
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    inputs.musnix.nixosModules.musnix
+  ];
 
   # Bootloader.
   # boot.loader.systemd-boot.enable = true;
@@ -43,6 +47,7 @@
       "x-systemd.automount"
     ];
   };
+  musnix.enable = true;
 
   hardware.graphics = {
     enable = true;
