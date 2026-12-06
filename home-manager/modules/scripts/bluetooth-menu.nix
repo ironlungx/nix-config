@@ -328,11 +328,12 @@ in
         }
 
         # dmenu-compatible command to pipe into. Extra arguments are passed through.
+        DMENU_BLUETOOTH_LAUNCHER=${config.myhm.launcher};
         DMENU_BLUETOOTH_LAUNCHER="''${DMENU_BLUETOOTH_LAUNCHER:-tofi}"
         run_dmenu() {
             case "$DMENU_BLUETOOTH_LAUNCHER" in
                 rofi)
-                    DMENU_BLUETOOTH_LAUNCHER="rofi -dmenu"
+                    DMENU_BLUETOOTH_LAUNCHER="rofi -p Bluetooth -dmenu"
                     ;;
                 fuzzel)
                     DMENU_BLUETOOTH_LAUNCHER="fuzzel --dmenu"
