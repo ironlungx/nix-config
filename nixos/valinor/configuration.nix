@@ -205,6 +205,7 @@
     enable = true;
     remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
     dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
+    extraCompatPackages = [ pkgs.proton-ge-bin ];
     gamescopeSession.enable = true;
   };
 
@@ -217,7 +218,7 @@
   virtualisation.docker.daemon.settings.features.cdi = true;
   virtualisation.docker.enableOnBoot = false;
 
-  virtualisation.waydroid.enable = true;
+  # virtualisation.waydroid.enable = true;
 
   programs.nh = {
     enable = true;
@@ -262,20 +263,16 @@
 
     carla
     dragonfly-reverb
-    surge-xt
-    qdelay
     vital
-    guitarix-vst
-    guitarix
 
     yabridge
     yabridgectl
     mangohud
     bottles
 
-    wineWow64Packages.stable
-    winetricks
-    wineWow64Packages.waylandFull
+    # wineWow64Packages.stable
+    # winetricks
+    # wineWow64Packages.waylandFull
   ];
 
   nix.settings.experimental-features = [

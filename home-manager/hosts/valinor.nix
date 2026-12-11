@@ -46,10 +46,8 @@ in
       distrobox
       xclip
       tldr
-      obsidian
       anki
       sooperlooper
-      prismlauncher
       qpwgraph
       pwvucontrol
       ncmpcpp
