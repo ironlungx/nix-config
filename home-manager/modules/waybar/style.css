@@ -99,13 +99,14 @@
 }
 
 #workspaces button {
-  padding: 0 2px;
+  padding: 0 7px;
+  margin: 0;
+  min-width: 0;
 }
 
 #workspaces button:hover {
   background: @base;
-  border: @crust;
-  padding: 0 3px;
+  padding: 0 7px;
 }
 
 #workspaces button.active {
