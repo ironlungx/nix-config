@@ -146,6 +146,8 @@ let
         "bat" = "BAT0";
         "interval" = slowPoll;
         "format" = "{icon} {capacity}%  {power:0.1f}W";
+        "format-charging" = "{icon} {capacity}%  -{power:0.1f}W";
+        "format-discharging" = "{icon} {capacity}%  {power:0.1f}W";
         "format-icons" = {
           "default" = [
             "󰂎"
@@ -174,7 +176,7 @@ let
             "󰂅"
           ];
         };
-        tooltip-format = "{timeTo}, {power}W";
+        tooltip-format = "{timeTo}\nHealth: {health}% \nCycles: {cycles}";
       };
 
       cpu = {
