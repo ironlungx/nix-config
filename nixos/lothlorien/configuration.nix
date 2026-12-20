@@ -284,6 +284,13 @@ in
     ];
   };
 
+  security.wrappers.btop = {
+    owner = "root";
+    group = "root";
+    source = "${pkgs.btop}/bin/btop";
+    capabilities = "cap_perfmon+ep";
+  };
+
   services.blueman.enable = true;
   hardware.enableRedistributableFirmware = true;
   hardware.enableAllFirmware = true;
