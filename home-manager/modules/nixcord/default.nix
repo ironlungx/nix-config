@@ -14,7 +14,7 @@ in
   options.myhm.nixcord.enable = lib.mkEnableOption "nixcord";
   config.programs.nixcord = lib.mkIf cfg.enable {
     vesktop.enable = true;
-    discord.vencord.enable = true;
+    # discord.vencord.enable = true;
 
     enable = true; # enable Nixcord. Also installs discord package
     config = {

@@ -223,7 +223,8 @@ let
       };
 
       clock = {
-        format = "  {:%I:%M %p}";
+        # format = "  {:%I:%M %p}";
+        format = "  {:%H:%M}";
         tooltip-format = "<tt><small>{calendar}</small></tt>";
         calendar = {
           mode = "year";

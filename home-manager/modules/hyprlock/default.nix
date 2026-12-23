@@ -69,7 +69,7 @@ in
         # TIME
         {
           "monitor" = "";
-          "text" = "cmd[update:1000] date +\"%-I:%M\"";
+          "text" = "cmd[update:1000] date +\"%-H:%M\"";
           "font_size" = "95";
           "font_family" = "JetBrains Mono Extrabold";
           "position" = "0, 200";
