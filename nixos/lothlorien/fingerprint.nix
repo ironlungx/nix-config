@@ -12,7 +12,7 @@
 }:
 
 let
-  py = pkgs.python3Packages;
+  py = pkgs.python313Packages;
 
   # Sensor firmware extension, extracted from Lenovo's Windows driver package.
   validityFirmware = pkgs.stdenvNoCC.mkDerivation {
