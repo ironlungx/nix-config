@@ -355,6 +355,27 @@ in
     };
   };
 
+  environment.variables =
+    let
+      makePluginPath =
+        format:
+        (lib.makeSearchPath format [
+          "$HOME/.nix-profile/lib"
+          "/run/current-system/sw/lib"
+          "/etc/profiles/per-user/$USER/lib"
+        ])
+        + ":$HOME/.${format}";
+    in
+    {
+      DSSI_PATH = makePluginPath "dssi";
+      LADSPA_PATH = makePluginPath "ladspa";
+      LV2_PATH = makePluginPath "lv2";
+      LXVST_PATH = makePluginPath "lxvst";
+      VST_PATH = makePluginPath "vst";
+      VST3_PATH = makePluginPath "vst3";
+      CLAP_PATH = makePluginPath "clap";
+    };
+
   environment.systemPackages =
     with pkgs;
     [
@@ -407,6 +428,7 @@ in
   networking.nftables.enable = true;
   networking.interfaces.tailscale0.useDHCP = false;
   networking.firewall.checkReversePath = "loose";
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
   systemd.services.disable-sd-reader = {
     description = "Disable internal SD card reader USB port (slow resume)";
