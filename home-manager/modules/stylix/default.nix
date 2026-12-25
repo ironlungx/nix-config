@@ -22,8 +22,8 @@ in
         terminal = 11;
       };
       monospace = {
-        package = pkgs.iosevka;
-        name = "Iosevka";
+        package = pkgs.nerd-fonts.iosevka-term;
+        name = "IosevkaTerm Nerd Font";
       };
       serif = {
         package = pkgs.aleo-fonts;

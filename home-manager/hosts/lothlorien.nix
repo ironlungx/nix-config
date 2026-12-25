@@ -37,7 +37,6 @@ in
     rofi.enable = true;
     dunst.enable = true;
     hyprlock.enable = true;
-    firefox.enable = true;
   };
 
   nixpkgs = {
@@ -56,12 +55,13 @@ in
     homeDirectory = "/home/ironlung";
     sessionPath = [ "$HOME/.local/bin" ];
     packages = with pkgs; [
+      gamemode
       steam
       thunar
       distrobox
       tldr
       obsidian
-      anki
+      # anki
       pwvucontrol
       qpwgraph
       sioyek
@@ -70,6 +70,7 @@ in
       gnupg
       ncmpcpp
       mpc
+      prismlauncher
     ];
     stateVersion = "26.11";
   };

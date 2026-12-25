@@ -211,16 +211,16 @@
         ];
 
         "Mod+B".action.spawn-sh =
-          "bluetooth-menu --font ${pkgs.iosevka}/share/fonts/truetype/Iosevka-Regular.ttf";
+          "bluetooth-menu --font ${pkgs.nerd-fonts.iosevka}/share/fonts/truetype/NerdFonts/IosevkaTerm/IosevkaTermNerdFontMono-Regular.ttf";
 
         "Mod+P".action.spawn-sh =
           if config.myhm.launcher == "tofi" then
-            "tofi-drun --font ${pkgs.iosevka}/share/fonts/truetype/Iosevka-Regular.ttf | bash"
+            "tofi-drun --font ${pkgs.nerd-fonts.iosevka}/share/fonts/truetype/NerdFonts/IosevkaTerm/IosevkaTermNerdFontMono-Regular.ttf | bash"
           else
             "rofi -show drun";
         "Mod+Shift+P".action.spawn-sh =
           if config.myhm.launcher == "tofi" then
-            "tofi-run --font ${pkgs.iosevka}/share/fonts/truetype/Iosevka-Regular.ttf | bash"
+            "tofi-run --font ${pkgs.nerd-fonts.iosevka}/share/fonts/truetype/NerdFonts/IosevkaTerm/IosevkaTermNerdFontMono-Regular.ttf | bash"
           else
             "rofi -show drun";
         "Mod+Control+Escape".action.spawn-sh = [ "pkill niri" ];
