@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 
@@ -27,6 +28,7 @@ in
       ripgrep
 
       # LSP servers
+      inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default
       nixd
       nixfmt
       statix

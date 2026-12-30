@@ -103,8 +103,8 @@ in
     };
     weather = {
       enable = true;
-      latitude = secrets.latitude;
-      longitude = secrets.longitude;
+      inherit (secrets) latitude;
+      inherit (secrets) longitude;
       format = "{icon}  {temp} {unit}";
     };
   };

@@ -316,7 +316,7 @@ in
       "audio"
       "video"
     ];
-    packages = with pkgs; [ ];
+    packages = [ ];
     shell = pkgs.fish;
   };
 
