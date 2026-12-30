@@ -26,7 +26,7 @@ in
     browser = "helium";
     wallpaper = pkgs.fetchurl {
       url = "https://raw.githubusercontent.com/ironlungx/wallpapers/refs/heads/main/a-cell-tower.png";
-      sha256 = "0xa4avmrml8w6cpl91db1a2hyj8d4h5670dkkjy4pywzqgfil5hy";
+      hash = "sha256-HhYa3cOf+0u8nLOBYwokDUkPhQqrhUQvMxzRmutWRHU=";
 
     };
 
@@ -114,8 +114,8 @@ in
   services = {
     weather = {
       enable = false;
-      latitude = secrets.latitude;
-      longitude = secrets.longitude;
+      inherit (secrets) latitude;
+      inherit (secrets) longitude;
       format = "{icon}  {temp} {unit}";
     };
     udiskie.enable = true;

@@ -2,8 +2,11 @@
   description = "IronLung's nix config";
 
   inputs = {
-    musnix.url = "github:musnix/musnix";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    musnix = {
+      url = "github:musnix/musnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware";
@@ -15,29 +18,35 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixcord.url = "github:kaylorben/nixcord";
+    nib = {
+      url = "github:manic-systems/nib";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nixcord = {
+      url = "github:kaylorben/nixcord";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+
     stylix = {
       url = "github:danth/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     niri = {
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-stable.follows = "nixpkgs";
     };
-    audiorelay-flake.url = "github:JamesReynolds/audiorelay-flake";
-
-    helium-flake.url = "github:oxcl/nix-flake-helium-browser";
-    helium-flake.inputs.nixpkgs.follows = "nixpkgs";
-
-    awww.url = "git+https://codeberg.org/LGFae/awww";
-    concord = {
-      url = "github:chojs23/concord";
+    audiorelay-flake = {
+      url = "github:JamesReynolds/audiorelay-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    seto = {
-      url = "github:unixpariah/seto";
+    helium-flake = {
+      url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -51,24 +60,27 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # firefox-addons = {
-    #   url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    firefox-addons = {
+      url = "github:osipog/nix-firefox-addons";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    firefox-addons.url = "github:osipog/nix-firefox-addons";
-
-    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
 
     };
 
-    nix-minecraft.url = "github:Infinidoge/nix-minecraft";
-
-    apple-fonts.url = "github:Lyndeno/apple-fonts.nix";
+    nix-minecraft = {
+      url = "github:Infinidoge/nix-minecraft";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

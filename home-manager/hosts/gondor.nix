@@ -9,12 +9,7 @@
   imports = [
     inputs.stylix.homeModules.stylix
 
-    ./modules/shell/fish.nix
-    ./modules/shell/zoxide.nix
-    ./modules/shell/starship.nix
-    ./modules/shell/eza.nix
-
-    ./modules/cli
+    ../modules
   ];
 
   nixpkgs = {
