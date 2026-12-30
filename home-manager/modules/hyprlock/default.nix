@@ -69,7 +69,8 @@ in
         # TIME
         {
           "monitor" = "";
-          "text" = "cmd[update:1000] date +\"%-H:%M\"";
+          # "text" = "cmd[update:1000] date +\"%-H:%M\"";
+          "text" = "cmd[update:60000] date +\"%-H:%M\"";
           "font_size" = "95";
           "font_family" = "JetBrains Mono Extrabold";
           "position" = "0, 200";
@@ -78,7 +79,8 @@ in
         }
         {
           "monitor " = "";
-          "text " = "cmd[update:1000] date +\"%A, %B %d\"";
+          # "text " = "cmd[update:1000] date +\"%A, %B %d\"";
+          "text" = "cmd[update:60000] date +\"%A, %B %d\"";
           "font_size " = "22";
           "font_family " = "JetBrains Mono";
           "position " = "0, 300";
@@ -98,7 +100,8 @@ in
 
         {
           "monitor" = "";
-          "text" = "cmd[update:1000] ${mediaScript}";
+          # "text" = "cmd[update:1000] ${mediaScript}";
+          "text" = "cmd[update:5000] ${mediaScript}";
           "font_size" = 18;
           "font_family" = "JetBrains Mono Propo";
           "position" = "0, 50";
@@ -107,15 +110,6 @@ in
         }
       ];
 
-      image = [
-        {
-          monitor = "";
-          size = 100;
-          position = "0, 75";
-          halign = "center";
-          valign = "center";
-        }
-      ];
     };
   };
 }
