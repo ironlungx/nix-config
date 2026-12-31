@@ -38,6 +38,7 @@ in
       set -g status-style bg=default
       set -g default-terminal "tmux-256color"
       set -as terminal-features ",*:RGB"
+      set -g window-status-current-style "nounderscore"
 
       bind '"' split-window -v -c "#{pane_current_path}"
       bind % split-window -h -c "#{pane_current_path}"
@@ -47,7 +48,7 @@ in
       bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
       set-option -sa terminal-overrides ',xterm*:Tc'
 
-      # Vim-style pane navigation with Alt + h/j/k/l
+      # Vim-style pane navigation with Ctrl + Alt + h/j/k/l
       bind -n C-M-h select-pane -L
       bind -n C-M-j select-pane -D
       bind -n C-M-k select-pane -U
